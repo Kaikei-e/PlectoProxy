@@ -30,6 +30,56 @@ All notable changes to Plecto are documented here. The format follows
   the same supply-chain bar Plecto's own filter loading enforces. Verify commands are in the
   release notes of each release.
 
+## [0.17.2] - 2026-12-15
+
+Patch release: the dependency-graph and guest-toolchain refresh landed in
+[#99](https://github.com/Kaikei-e/PlectoProxy/pull/99). Wasmtime stays at `51.0.1`, and
+`wit-component` / the pinned `wasm-tools` CLI stay on the `0.263` series (ADR 000114 / 000125).
+No WIT contract, manifest schema, CLI, `plecto::access` field, or library API change from 0.17.1
+(`cargo semver-checks` 0.52.0 against crates.io 0.17.1: 208/208 checks pass, 71 skipped, no semver
+update required on each of `plecto-host`, `plecto-control`, and `plecto-server` with
+`--default-features`). The runtime types re-surfaced through `LoadError::Wasmtime` stay on wasmtime
+51, so the type-path gap that made 0.17.0 a minor does not apply. **Filters built for earlier releases need no rebuild**: the contract stays at
+`plecto:filter@0.4.0` (all four shipped contract versions keep loading). The reference-filter shelf
+is republished because `wit-bindgen` `0.64.1` changes generated component bytes (ADR 000080).
+
+### Changed
+
+- **TLS: `rustls` 0.23.48 → 0.23.49** (with `aws-lc-rs` 1.19.0 → 1.20.0). A TLS 1.3 client now
+  sends key shares for its preferred post-quantum group and its preferred classical group —
+  `X25519MLKEM768` and `SECP384R1` with the aws-lc-rs defaults, where 0.23.48 sent
+  `X25519MLKEM768` and `X25519`. A TLS 1.3 server now picks the strongest mutually supported group
+  rather than the first group the client listed. A second `ClientHello` after `HelloRetryRequest`
+  that drops `pre_shared_key` is accepted again (the check added in 0.23.45 followed an incorrect
+  passage in RFC 9846). `SECP384R1MLKEM1024` is available from the aws-lc-rs provider and stays off
+  the default group list. Plecto already builds configs with `builder_with_provider`, so the
+  deprecation of the implicit-provider constructors does not touch this tree.
+- **Guest toolchain: `wit-bindgen` 0.64.0 → 0.64.1** across the Rust guest, fixture, bench, and
+  spike manifests, the vendored `plecto new-filter` template, and the CI `wit-bindgen` CLI
+  (sha256 `89a947e25c2d5916e58c5d26a9e5c1e075844c5002644b1c37cf81be62a2558f`). The C guest's
+  `wasi-sdk` moves 34.0 → 35.0 (sha256
+  `92848e3c1e3ba924d88489232ab916af7e7ff143ae9dd5f0e437ee0ba4e88d72`). `wit-component` (`0.263`)
+  and the pinned `wasm-tools` CLI (`1.263.0`) stay held.
+- **TinyGo 0.44.0 → 0.45.0** (sha256
+  `a8557e525b8b125b02ca52b6ece5ec3bd9bda8e6d9a04321a3b3a9c5c82bc8a8`). `v0.45.0`'s
+  `-target=wasip2` emits `wasi:cli/exit@0.2.12::exit-with-code`, so `filter-hello-go` and
+  `filter-tokenlimit-go` compose `include wasi:cli/imports@0.2.12` and vendor the matching
+  `wasi:*@0.2.12` packages. The host still lends an empty filesystem. CI Go moves 1.27.4 → 1.27.5;
+  both guests keep `go 1.26.4` and `go.bytecodealliance.org/cm v0.3.0`. `gjson` moves
+  `v1.21.2` → `v1.21.3`.
+- **Reference-filter shelf republished**: `filters/jwt` `0.1.14` → `0.1.15`, `filters/cors`
+  `0.2.8` → `0.2.9`, `filters/apikey` `0.1.14` → `0.1.15`, `filters/extauthz` `0.2.6` → `0.2.7`
+  (ADR 000080 — filter tags are immutable). Compatibility matrix (`docs/reference-filters.md`)
+  updated to match.
+- **JavaScript example guests**: the `minimatch` override moves `11.0.10` → `11.0.13` and the
+  `tar` override moves `8.1.3` → `8.1.8`. `@bytecodealliance/componentize-js` stays `0.25.0`.
+  `performance/flint` moves `flint-chart-mcp` `1.1.1` → `1.2.1`.
+- **Dependency refresh**: `tokio` `1.54.1` → `1.54.2`, `hyper` `1.13.0` → `1.13.1`, `serde`
+  `1.0.229` → `1.0.230`, `rcgen` `0.14.11` → `0.14.12`, `chrono` `0.4.45` → `0.4.46`, `borsh`
+  `1.8.1` → `1.9.0`, and the matching transitive bumps across the tracked lockfiles. The Rust
+  toolchain stays `1.100.1` (1.101 is still beta until 2026-12-24). wasmtime 52 stays held:
+  only `52.0.0-rc.1` is published.
+
 ## [0.17.1] - 2026-12-05
 
 Patch release: locks the Wasmtime stack to `51.0.1` (17 security advisories disclosed 2026-12-04),

@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # Build the Go (TinyGo) guest into a Tier B ("fat guest") plecto:filter component (ADR 000063).
 #
-# Requires: TinyGo >= 0.34, wasm-tools >= 1.252, wkg (wasm-pkg-tools), wit-bindgen-go
+# Requires: TinyGo >= 0.45, wasm-tools >= 1.252, wkg (wasm-pkg-tools), wit-bindgen-go
 # (go.bytecodealliance.org/cmd/wit-bindgen-go, `go install ...@v0.7.0` — pin to the version CI
 # pins, .github/workflows/ci.yml job `polyglot-guest-go`) on PATH.
 #
 # Unlike the Tier A guests (filter-hello-{c,moonbit,js}), this is NOT zero-WASI: TinyGo's wasip2
 # target assumes the `wasi:cli/command` world, so `wit/world.wit` composes the base
-# `plecto:filter` world with `include wasi:cli/imports@0.2.0` on the guest side (the shared
+# `plecto:filter` world with `include wasi:cli/imports@0.2.12` on the guest side (the shared
 # `plecto/wit/world.wit` stays untouched — ADR 000063 Decision 3). `wasi:filesystem` also appears
 # in the import set: TinyGo's wasip2 runtime unconditionally imports it even though this program
-# touches no file (confirmed against TinyGo 0.41.1 and 0.44.0) — the host lends an EMPTY one
+# touches no file (confirmed against TinyGo 0.45.0) — the host lends an EMPTY one
 # (zero preopens, so zero reachable paths; see `add_inert_filesystem` in
 # crates/host/src/state.rs). `wasi:sockets` is also present in the WIT type universe (a
 # wasi:cli/imports transitive dependency) but never imported by the compiled component below, and

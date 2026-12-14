@@ -1,6 +1,6 @@
 //! Tier B polyglot conformance (ADR 000063): `filter-hello-go`, the filter-hello conformance
 //! subset ported to Go/TinyGo — the first "fat guest" (a runtime that assumes WASI is present,
-//! confirmed against TinyGo 0.41.1 by its unconditional `wasi:cli`/`wasi:filesystem` imports even
+//! confirmed against TinyGo 0.45.0 by its unconditional `wasi:cli`/`wasi:filesystem` imports even
 //! for a program touching neither).
 //!
 //! Kept OUT of `tests/polyglot.rs`'s `components()` loop deliberately: that loop shares ONE

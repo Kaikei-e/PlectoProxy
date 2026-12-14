@@ -7,7 +7,7 @@
 //     (ADR 000038 / 000098). A world naming that subset belongs to the guest, not to the
 //     published contract, whose two published worlds are only the ends of the lattice.
 //  2. TinyGo's `wasip2` target compiles against the `wasi:cli` world, so a Go guest must compose
-//     `include wasi:cli/imports@0.2.0` into whatever world it targets. That composition lives
+//     `include wasi:cli/imports@0.2.12` into whatever world it targets. That composition lives
 //     HERE and only here — the canonical `plecto:filter` world must never carry WASI
 //     (ADR 000063 Decision 3), or every Tier A guest would inherit an import it must not have.
 //
@@ -27,7 +27,7 @@ world filter-request-body {
     // Tier B ("fat guest", ADR 000063): the TinyGo runtime's own baseline. The host lends this
     // slice only when the manifest entry says `wasi = "minimal"` AND the host was built with the
     // `fat-guest` feature; `wasi:sockets` / `wasi:http` are never in it.
-    include wasi:cli/imports@0.2.0;
+    include wasi:cli/imports@0.2.12;
 
     export init: func();
     export on-request: func(req: http-request) -> request-decision;

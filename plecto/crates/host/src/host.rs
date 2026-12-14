@@ -350,7 +350,7 @@ impl Host {
         }
         // Fat guest (ADR 000063): TinyGo's wasip2 runtime unconditionally imports
         // `wasi:filesystem/types` + `wasi:filesystem/preopens` even for a program that never
-        // touches a file (confirmed against TinyGo 0.41.1) — link an EMPTY filesystem (no
+        // touches a file (confirmed against TinyGo 0.45.0) — link an EMPTY filesystem (no
         // preopened directory, ever) so such a guest instantiates while filesystem access stays
         // structurally unreachable.
         #[cfg(feature = "fat-guest")]

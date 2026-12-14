@@ -83,7 +83,7 @@ world filter-body-go {
     import host-counter;
     import host-ratelimit;
     import host-config;
-    include wasi:cli/imports@0.2.0;
+    include wasi:cli/imports@0.2.12;
 
     export init: func();
     export on-request: func(req: http-request) -> request-decision;

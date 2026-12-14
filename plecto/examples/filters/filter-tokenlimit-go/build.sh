@@ -2,7 +2,7 @@
 # Build the Go (TinyGo) token-cost limiter into a Tier B ("fat guest") plecto:filter@0.4.0
 # component (ADR 000063).
 #
-# Requires: TinyGo >= 0.41, wasm-tools >= 1.252, wit-bindgen-go
+# Requires: TinyGo >= 0.45, wasm-tools >= 1.252, wit-bindgen-go
 # (go.bytecodealliance.org/cmd/wit-bindgen-go, `go install ...@v0.7.0` — pin the version CI pins)
 # on PATH, plus a Go toolchain for the module dependencies.
 #
@@ -10,13 +10,13 @@
 #   - `wit/deps/plecto-filter-0.4.0/package.wit` is a verbatim copy of the canonical
 #     `plecto/wit/world.wit`. The copy is asserted byte-identical below — a guest that silently
 #     drifts from the contract it claims to implement is worse than one that fails to build.
-#   - the `wasi:*` 0.2.0 packages come from the same pinned set the other Go guest uses.
+#   - the `wasi:*` 0.2.12 packages come from the same pinned set the other Go guest uses.
 # (`wkg wit fetch` cannot supply the first one: the `plecto` namespace resolves to this repo, not
 # to a registry.)
 #
 # Unlike the Tier A guests, this is NOT zero-WASI: TinyGo's wasip2 target assumes the
 # `wasi:cli/command` world, so `wit/world.wit` composes the plecto:filter interfaces with
-# `include wasi:cli/imports@0.2.0` GUEST-SIDE (the canonical `plecto/wit/world.wit` stays
+# `include wasi:cli/imports@0.2.12` GUEST-SIDE (the canonical `plecto/wit/world.wit` stays
 # untouched — ADR 000063 Decision 3). `wasi:filesystem` also appears: TinyGo's wasip2 runtime
 # unconditionally imports it even though this program touches no file — the host lends an EMPTY
 # one (zero preopens, so zero reachable paths).

@@ -120,7 +120,7 @@ host (here, to the host-owned token bucket), never to a guest global.
 ## Build
 
 ```bash
-export PATH="$HOME/.local/opt/tinygo-0.44.0/bin:$HOME/go/bin:$PATH"   # or wherever yours live
+export PATH="$HOME/.local/opt/tinygo-0.45.0/bin:$HOME/go/bin:$PATH"   # or wherever yours live
 bash build.sh
 ```
 
@@ -133,7 +133,7 @@ allowlist, and the exact export set (four exports, `on-response-body` absent).
 WIT deps are vendored under [`wit/`](wit/) and checked in, so the build fetches nothing.
 `wit/deps/plecto-filter-0.4.0/package.wit` is a verbatim copy of the canonical
 `plecto/wit/world.wit`, and `build.sh` fails if the two ever differ. The guest's own
-[`wit/world.wit`](wit/world.wit) is where `include wasi:cli/imports@0.2.0` is composed onto the
+[`wit/world.wit`](wit/world.wit) is where `include wasi:cli/imports@0.2.12` is composed onto the
 plecto interfaces — that composition belongs to the guest and never to the canonical contract
 ([ADR 000063](../../../../docs/ADR/000063.md) Decision 3).
 
@@ -151,7 +151,7 @@ manifest shape, same numbers, and every language answers identically by construc
 shared test battery below). Two Tier B deltas apply here:
 
 ```bash
-export PATH="$HOME/.local/opt/tinygo-0.44.0/bin:$HOME/go/bin:$PATH"
+export PATH="$HOME/.local/opt/tinygo-0.45.0/bin:$HOME/go/bin:$PATH"
 bash build.sh
 plecto package dist/filter_tokenlimit_go.wasm --key signer.pem --out artifacts/tokenlimit-go
 ```

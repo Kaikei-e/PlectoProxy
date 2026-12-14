@@ -11,7 +11,7 @@
   },
   "overrides": {
     "@bytecodealliance/componentize-js": "$@bytecodealliance/componentize-js",
-    "minimatch": "11.0.10",
-    "tar": "8.1.3"
+    "minimatch": "11.0.13",
+    "tar": "8.1.8"
   }
 }

@@ -139,7 +139,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: "1.27.4"
+          go-version: "1.27.5"
       - name: Install docdag (version-pinned)
         run: go install github.com/Kaikei-e/DocDag/cmd/docdag@v0.9.0
       # checkout leaves no remote-tracking ref for a PR's base branch, so fetch the one branch the
@@ -280,14 +280,14 @@ jobs:
           set -euo pipefail
           curl -sSL -o wasm-tools.tar.gz https://github.com/bytecodealliance/wasm-tools/releases/download/v1.263.0/wasm-tools-1.263.0-x86_64-linux.tar.gz
           echo "21c036c1740a0552124c79c6e2170cb61c5b016005671a6d5bc06cf642165431  wasm-tools.tar.gz" | sha256sum -c -
-          curl -sSL -o wit-bindgen.tar.gz https://github.com/bytecodealliance/wit-bindgen/releases/download/v0.64.0/wit-bindgen-0.64.0-x86_64-linux.tar.gz
-          echo "ae58fb92f6ceecff1d602105f18ef6e7c4f2f9f4e27125467057e8b9fe6c22d4  wit-bindgen.tar.gz" | sha256sum -c -
-          curl -sSL -o wasi-sdk.tar.gz https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-34/wasi-sdk-34.0-x86_64-linux.tar.gz
-          echo "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4  wasi-sdk.tar.gz" | sha256sum -c -
+          curl -sSL -o wit-bindgen.tar.gz https://github.com/bytecodealliance/wit-bindgen/releases/download/v0.64.1/wit-bindgen-0.64.1-x86_64-linux.tar.gz
+          echo "89a947e25c2d5916e58c5d26a9e5c1e075844c5002644b1c37cf81be62a2558f  wit-bindgen.tar.gz" | sha256sum -c -
+          curl -sSL -o wasi-sdk.tar.gz https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-35/wasi-sdk-35.0-x86_64-linux.tar.gz
+          echo "92848e3c1e3ba924d88489232ab916af7e7ff143ae9dd5f0e437ee0ba4e88d72  wasi-sdk.tar.gz" | sha256sum -c -
           tar xzf wasm-tools.tar.gz && tar xzf wit-bindgen.tar.gz && tar xzf wasi-sdk.tar.gz
           echo "${{ runner.temp }}/wasm-tools-1.263.0-x86_64-linux" >> "$GITHUB_PATH"
-          echo "${{ runner.temp }}/wit-bindgen-0.64.0-x86_64-linux" >> "$GITHUB_PATH"
-          echo "WASI_SDK_PATH=${{ runner.temp }}/wasi-sdk-34.0-x86_64-linux" >> "$GITHUB_ENV"
+          echo "${{ runner.temp }}/wit-bindgen-0.64.1-x86_64-linux" >> "$GITHUB_PATH"
+          echo "WASI_SDK_PATH=${{ runner.temp }}/wasi-sdk-35.0-x86_64-linux" >> "$GITHUB_ENV"
       - name: Install MoonBit
         run: |
           set -euo pipefail
@@ -295,7 +295,7 @@ jobs:
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: "1.27.4"
+          go-version: "1.27.5"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26"
@@ -303,11 +303,10 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: |
           set -euo pipefail
-          # Held at v0.44.0: v0.45.0 switches `-target=wasip2` to wasi-libc, emitting
-          # `wasi:cli/exit@0.2.12::exit-with-code`, which fails `wasm-tools component new` until
-          # filter-{hello,tokenlimit}-go migrate from `wasi:cli/imports@0.2.0` to `0.2.12`.
-          curl -sSL -o tinygo.tar.gz https://github.com/tinygo-org/tinygo/releases/download/v0.44.0/tinygo0.44.0.linux-amd64.tar.gz
-          echo "ed0f45543a49ff2a99120a5a1b8814a0750e1fda1a66f8e2a0a172576134aaf9  tinygo.tar.gz" | sha256sum -c -
+          # TinyGo 0.45.0's `-target=wasip2` emits `wasi:cli/exit@0.2.12::exit-with-code`;
+          # filter-{hello,tokenlimit}-go compose `include wasi:cli/imports@0.2.12` to match.
+          curl -sSL -o tinygo.tar.gz https://github.com/tinygo-org/tinygo/releases/download/v0.45.0/tinygo0.45.0.linux-amd64.tar.gz
+          echo "a8557e525b8b125b02ca52b6ece5ec3bd9bda8e6d9a04321a3b3a9c5c82bc8a8  tinygo.tar.gz" | sha256sum -c -
           curl -sSL -o wkg https://github.com/bytecodealliance/wasm-pkg-tools/releases/download/v0.16.3/wkg-x86_64-unknown-linux-gnu
           echo "6ab856bc447325e3ced12708af76357f31f8d4222208e2ae27371233dcb3a5f1  wkg" | sha256sum -c -
           chmod +x wkg
